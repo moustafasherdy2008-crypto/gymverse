@@ -1,8 +1,8 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-motion-v4';
+const CACHE = 'gymverse-motion-v5';
 const ASSETS = [
-  './', './index.html', './css/app.css',
-  './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
+  './', './index.html', './css/app.v5.css', './css/app.css',
+  './js/app.v5.js', './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
   './manifest.webmanifest', './assets/logo.png', './media/exercises/lat_pulldown.mp4', './media/exercises/back_squat.mp4', './media/exercises/dead_bug.mp4',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'
