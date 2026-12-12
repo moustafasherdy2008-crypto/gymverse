@@ -13,16 +13,19 @@
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./css/app.css">
 <style>
+  /* creator signature */
+  #splash{flex-direction:column;gap:12px}
   .creator-credit{
-    margin:10px 0 0;
+    margin:0;
     color:#f6d891;
     font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
-    letter-spacing:.02em;
+    letter-spacing:.03em;
     text-align:center;
-    opacity:.92;
-    text-shadow:0 1px 6px rgba(246,216,145,.18);
+    opacity:.95;
+    text-shadow:0 1px 8px rgba(246,216,145,.22);
   }
-  .top .creator-credit{margin:4px 0 0;font-size:11.5px;opacity:.8}
+  .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+  .brand-wrap .creator-credit{font-size:10.5px;line-height:1.2;letter-spacing:.02em;opacity:.78;text-align:left}
 </style>
 </head>
 <body>
@@ -32,8 +35,10 @@
 </div>
 <div class="app" id="app">
   <header class="top" id="top">
-    <div class="brand"><img src="./assets/logo.png" alt="GYMVERSE"></div>
-    <p class="creator-credit" dir="ltr" lang="en">created by mostafa sherdy</p>
+    <div class="brand-wrap">
+      <div class="brand"><img src="./assets/logo.png" alt="GYMVERSE"></div>
+      <p class="creator-credit" dir="ltr" lang="en">created by mostafa sherdy</p>
+    </div>
     <div class="sub" id="top-sub">جيم فيرس</div>
   </header>
   <section class="screen" id="s-onb"><div class="onb" id="onb-body"></div></section>
