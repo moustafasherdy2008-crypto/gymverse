@@ -36,7 +36,7 @@ function mountRig(host, ex, opts = {}) {
   host.appendChild(svg);
   const A = ex.view === 'front' ? FrontAnim : Anim;
   const a = new A(svg, ex);
-  if (opts.animate) a.start(); else a.paused = true;
+  if (opts.animate) a.start(); else { a.paused = true; a.still(); }
   return a;
 }
 

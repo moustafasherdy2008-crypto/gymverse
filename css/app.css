@@ -195,3 +195,27 @@ a{color:var(--lime)}
 .spacer{height:10px}
 .toast{position:fixed;bottom:calc(var(--nav) + 16px);right:50%;transform:translateX(50%);background:var(--lime);color:#070a00;font-weight:800;padding:11px 18px;border-radius:12px;font-size:13.5px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* ---------- anatomical rig ---------- */
+.rig .skin{fill:#dde5ec;stroke:#b0bcc6;stroke-width:.0035;stroke-linejoin:round}
+.rig .far .skin{fill:#93a0ab;stroke:#6f7b86;stroke-width:.003}
+.rig .mus{fill:#bd8d85;stroke:#8e5f59;stroke-width:.0028;stroke-linejoin:round}
+.rig .far .mus{stroke:none}
+.rig .seam{fill:none;stroke:#a47872;stroke-width:.0035;opacity:.55;stroke-linecap:round}
+.rig .joint{fill:#f4f8fb;stroke:#c6cfd7;stroke-width:.003}
+.rig .far .joint{fill:#8e9aa5;stroke:none}
+.rig .shadow{fill:rgba(203,248,0,.09)}
+.rig .pad{fill:#39424b;stroke:#5b656f;stroke-width:.007}
+.rig .weight{fill:#1b2126;stroke:#8b96a1;stroke-width:.006}
+.rig .weight.dim{opacity:.45}
+.rig .hub{fill:#0d1013;stroke:#cbf800;stroke-width:.011}
+.rig .plate{fill:rgba(203,248,0,.05);stroke:#cbf800;stroke-width:.013}
+.rig .plate.dim{opacity:.3}
+.rig .bar{stroke:#cbf800;stroke-width:.011;opacity:.95;stroke-linecap:round}
+.rig .bar.dim{opacity:.35}
+.rig .grip{fill:#cbf800}
+
+.rig .pring{fill:none;stroke:rgba(203,248,0,.45);stroke-width:.008}
+.rig .hair{fill:#8f9aa5;stroke:none;opacity:.85}
+.rig .plate{fill:#1d2429;stroke:#cbf800;stroke-width:.012;opacity:.92}
+.rig .padline{stroke:#4a545e;stroke-width:.075;stroke-linecap:round}

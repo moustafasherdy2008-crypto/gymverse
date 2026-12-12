@@ -30,8 +30,8 @@ export const EX = [
   dur: 1400, eq: 'bar',
   scene: { bench: { x: [-0.66, 0.42], y: 0.44 }, rack: { x: 0.56, h: 1.06 } },
   frames: [
-    P({ hips: [-0.30, 0.52], torso: 90, armN: [-0.50, 0.03], armF: [-0.50, 0.03], elbowN: 1, elbowF: 1, ankleN: [0.00, 0], ankleF: [-0.13, 0] }),
-    P({ hips: [-0.30, 0.52], torso: 90, armN: [-0.14, 0.03], armF: [-0.14, 0.03], elbowN: 1, elbowF: 1, ankleN: [0.00, 0], ankleF: [-0.13, 0] })
+    P({ hips: [-0.30, 0.50], torso: 90, armN: [-0.50, 0.02], armF: [-0.50, 0.02], elbowN: 1, elbowF: 1, ankleN: [-0.70, 0.04], ankleF: [-0.78, 0.04], footN: -8, footF: -8 }),
+    P({ hips: [-0.30, 0.50], torso: 90, armN: [-0.15, 0.02], armF: [-0.15, 0.02], elbowN: 1, elbowF: 1, ankleN: [-0.70, 0.04], ankleF: [-0.78, 0.04], footN: -8, footF: -8 })
   ]
 },
 {
@@ -71,8 +71,8 @@ export const EX = [
   steps: ['اتمدد على وشك واليدين أوسع من كتفك', 'شد جسمك خط واحد', 'نزّل لحد ما صدرك يقرب من الأرض', 'ادفع لفوق من غير ما تقوّس ضهرك'],
   dur: 1300, eq: 'none', scene: { floor: true },
   frames: [
-    P({ hips: [-0.25, 0.53], torso: 82, handN: [0.20, 0.03], handF: [0.20, 0.03], elbowN: -1, elbowF: -1, ankleN: [-0.78, 0.06], ankleF: [-0.88, 0.06], footN: -34, footF: -34 }),
-    P({ hips: [-0.12, 0.30], torso: 70, handN: [0.20, 0.03], handF: [0.20, 0.03], elbowN: -1, elbowF: -1, ankleN: [-0.78, 0.06], ankleF: [-0.88, 0.06], footN: -34, footF: -34 })
+    P({ hips: [-0.175, 0.37], torso: 71, handN: [0.30, 0.03], handF: [0.30, 0.03], elbowN: -1, elbowF: -1, ankleN: [-0.95, 0.07], ankleF: [-1.03, 0.07], footN: -36, footF: -36 }),
+    P({ hips: [-0.175, 0.235], torso: 76, handN: [0.30, 0.03], handF: [0.30, 0.03], elbowN: -1, elbowF: -1, ankleN: [-0.95, 0.07], ankleF: [-1.03, 0.07], footN: -36, footF: -36 })
   ]
 },
 {
@@ -188,8 +188,8 @@ export const EX = [
   steps: ['قف والبار جنب رجلك', 'اقعد بضهر مفرود وامسك البار', 'ادفع الأرض برجلك واقف', 'انزل ببطء بنفس الطريقة'],
   dur: 1600, eq: 'bar', scene: { floor: true },
   frames: [
-    P({ hips: [0.02, 0.55], torso: 62, handN: [0.22, 0.25], handF: [0.22, 0.25], elbowN: 1, elbowF: 1, ankleN: [0.10, 0], ankleF: [-0.06, 0] }),
-    P({ hips: [0.0, 0.89], torso: 6, armN: [0.03, -0.56], armF: [0.03, -0.56], ankleN: [0.10, 0], ankleF: [-0.06, 0] })
+    P({ hips: [0.0, 0.52], torso: 54, handN: [0.38, 0.23], handF: [0.38, 0.23], elbowN: 1, elbowF: 1, ankleN: [0.09, 0.02], ankleF: [-0.07, 0.02] }),
+    P({ hips: [0.0, 0.92], torso: 5, handN: [0.06, 0.83], handF: [0.06, 0.83], elbowN: 1, elbowF: 1, ankleN: [0.09, 0.02], ankleF: [-0.07, 0.02] })
   ]
 },
 {
@@ -396,8 +396,8 @@ export const EX = [
   steps: ['حط البار على ظهرك وامسكه بإيدين', 'شد بطنك وخد نفس', 'انزل بوسطك لتحت', 'ادفع الأرض واقف'],
   dur: 1500, eq: 'bar', scene: { floor: true },
   frames: [
-    P({ hips: [0.0, 0.89], torso: 6, armN: [-0.10, 0.02], armF: [-0.10, 0.02], elbowN: 1, elbowF: 1, ankleN: [0.12, 0], ankleF: [-0.02, 0] }),
-    P({ hips: [0.02, 0.50], torso: 34, armN: [-0.10, 0.02], armF: [-0.10, 0.02], elbowN: 1, elbowF: 1, ankleN: [0.12, 0], ankleF: [-0.02, 0] })
+    P({ hips: [0.0, 0.89], torso: 6, armN: [-0.10, 0.02], armF: [-0.10, 0.02], elbowN: -1, elbowF: -1, ankleN: [0.12, 0], ankleF: [-0.02, 0] }),
+    P({ hips: [0.02, 0.50], torso: 34, armN: [-0.10, 0.02], armF: [-0.10, 0.02], elbowN: -1, elbowF: -1, ankleN: [0.12, 0], ankleF: [-0.02, 0] })
   ]
 },
 {
@@ -407,7 +407,7 @@ export const EX = [
   cues: ['متخليش وسطك يتدحرج لفوق', 'الركبة تروح في اتجاه صباع رجلك', 'متقفلش الركبة بقوة في الآخر'],
   mistake: 'الغلطة الشائعة: تنزل لآخر مدى فيترفع وسطك عن الكرسي.',
   steps: ['اقعد وضهرك ملزوق', 'حط رجلك في نص المنصة', 'ادفع المنصة بعيد', 'ارجع ببطء لحد ٩٠ درجة'],
-  dur: 1400, eq: 'none', scene: { seat: { x: [-0.80, -0.24], y: 0.40 }, post: { x: 0.92, h: 0.95 } },
+  dur: 1400, eq: 'none', scene: { seat: { x: [-0.80, -0.24], y: 0.40 }, post: { x: 0.92, h: 0.95 }, foot: { a: [0.50, 0.80], b: [0.88, 0.42] } },
   frames: [
     P({ hips: [-0.25, 0.40], torso: 70, ankleN: [0.58, 0.58], ankleF: [0.58, 0.58], kneeN: 1, kneeF: 1, footN: 60, footF: 60 }),
     P({ hips: [-0.25, 0.40], torso: 70, ankleN: [0.40, 0.55], ankleF: [0.40, 0.55], kneeN: 1, kneeF: 1, footN: 60, footF: 60 })
@@ -552,8 +552,8 @@ export const EX = [
   steps: ['اتسند على كوعك', 'صوابع رجلك على الأرض', 'شد جسمك خط واحد', 'ثبّت للوقت المطلوب'],
   dur: 2200, eq: 'none', scene: { floor: true },
   frames: [
-    P({ hips: [-0.05, 0.45], torso: 74, handN: [0.42, 0.04], handF: [0.42, 0.04], elbowN: 1, elbowF: 1, ankleN: [-0.72, 0.05], ankleF: [-0.80, 0.05], footN: -30, footF: -30 }),
-    P({ hips: [-0.05, 0.39], torso: 80, handN: [0.42, 0.04], handF: [0.42, 0.04], elbowN: 1, elbowF: 1, ankleN: [-0.72, 0.05], ankleF: [-0.80, 0.05], footN: -30, footF: -30 })
+    P({ hips: [-0.10, 0.40], torso: 72, handN: [0.38, 0.03], handF: [0.38, 0.03], elbowN: 1, elbowF: 1, ankleN: [-0.90, 0.06], ankleF: [-0.98, 0.06], footN: -36, footF: -36 }),
+    P({ hips: [-0.10, 0.365], torso: 76, handN: [0.38, 0.03], handF: [0.38, 0.03], elbowN: 1, elbowF: 1, ankleN: [-0.90, 0.06], ankleF: [-0.98, 0.06], footN: -36, footF: -36 })
   ]
 },
 {
