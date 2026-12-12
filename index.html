@@ -39,7 +39,11 @@
       sessionStorage.setItem(GV_KEY, '1');
       location.reload();
     };
-    navigator.serviceWorker.addEventListener('controllerchange', reload);
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) { hadController = true; return; }
+      reload();
+    });
     navigator.serviceWorker.addEventListener('message', function (e) {
       if (e.data === 'gv-reload') reload();
     });
