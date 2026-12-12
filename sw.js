@@ -1,5 +1,5 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-stills-v1';
+const CACHE = 'gymverse-stills-v2';
 let IS_UPDATE = false;
 const ASSETS = [
   './',

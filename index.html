@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050506">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="GYMVERSE">
 <meta name="description" content="GYMVERSE — تطبيق تمرين عربي كامل بيشتغل من غير نت">
 <title>GYMVERSE — جيم فيرس</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -27,13 +29,13 @@
   .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
   .brand-wrap .creator-credit{font-size:10.5px;line-height:1.2;letter-spacing:.02em;opacity:.78;text-align:left}
 </style>
-<meta name="gymverse-build" content="v8-stills">
+<meta name="gymverse-build" content="v9-ios">
 <script>
-  window.GYMVERSE_BUILD = 'v8-stills';
+  window.GYMVERSE_BUILD = 'v9-ios';
   try { window.GV_LOADS = (+sessionStorage.getItem('gv-loads') || 0) + 1; sessionStorage.setItem('gv-loads', String(window.GV_LOADS)); } catch (e) {}
-  document.documentElement.setAttribute('data-build', 'v8-stills');
+  document.documentElement.setAttribute('data-build', 'v9-ios');
   if ('serviceWorker' in navigator) {
-    var GV_KEY = 'gv-sw-reload-v8';
+    var GV_KEY = 'gv-sw-reload-v9';
     var reload = function () {
       if (sessionStorage.getItem(GV_KEY)) return;
       sessionStorage.setItem(GV_KEY, '1');
