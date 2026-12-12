@@ -267,7 +267,7 @@ const PILOT_CLIPS = new Set(['air_squat', 'back_squat', 'barbell_curl', 'barbell
 function motionHtml(slot, e) {
   const rig = `<div class="rig-wrap"><div id="${slot}-rig"></div></div>`;
   if (!PILOT_CLIPS.has(e.id)) return rig;
-  return `<div id="${slot}-motion" class="motion-pilot"><video muted playsinline loop controls preload="metadata" aria-label="${esc(e.ar)}"></video><p class="tiny muted">عرض ثلاثي الأبعاد · نسخة اختبار داخلية</p></div>
+  return `<div id="${slot}-motion" class="motion-pilot"><video muted playsinline loop controls preload="metadata" aria-label="${esc(e.ar)}"></video></div>
     <details class="motion-diagram"><summary>رسم العضلات</summary>${rig}</details>`;
 }
 function activateMotion(slot, e) {
