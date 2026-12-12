@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./css/app.v6.css">
+<link rel="stylesheet" href="./css/app.v7.css">
 <style>
   /* creator signature */
   #splash{flex-direction:column;gap:12px}
@@ -27,12 +27,13 @@
   .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
   .brand-wrap .creator-credit{font-size:10.5px;line-height:1.2;letter-spacing:.02em;opacity:.78;text-align:left}
 </style>
-<meta name="gymverse-build" content="v6-3d-motion">
+<meta name="gymverse-build" content="v7-3d-motion">
 <script>
-  window.GYMVERSE_BUILD = 'v6-3d-motion';
-  document.documentElement.setAttribute('data-build', 'v6-3d-motion');
+  window.GYMVERSE_BUILD = 'v7-3d-motion';
+  try { window.GV_LOADS = (+sessionStorage.getItem('gv-loads') || 0) + 1; sessionStorage.setItem('gv-loads', String(window.GV_LOADS)); } catch (e) {}
+  document.documentElement.setAttribute('data-build', 'v7-3d-motion');
   if ('serviceWorker' in navigator) {
-    var GV_KEY = 'gv-sw-reload-v6';
+    var GV_KEY = 'gv-sw-reload-v7';
     var reload = function () {
       if (sessionStorage.getItem(GV_KEY)) return;
       sessionStorage.setItem(GV_KEY, '1');
@@ -86,6 +87,6 @@
   <button data-tab="prog"><span class="i">📈</span>تقدّمي</button>
 </nav>
 <div class="toast" id="toast"></div>
-<script type="module" src="./js/app.v6.js"></script>
+<script type="module" src="./js/app.v7.js"></script>
 </body>
 </html>
