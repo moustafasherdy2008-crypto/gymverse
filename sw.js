@@ -1,8 +1,8 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-motion-v5';
+const CACHE = 'gymverse-motion-v6';
 const ASSETS = [
-  './', './index.html', './css/app.v5.css', './css/app.css',
-  './js/app.v5.js', './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
+  './', './index.html', './css/app.v6.css', './css/app.css',
+  './js/app.v6.js', './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
   './manifest.webmanifest', './assets/logo.png', './media/exercises/lat_pulldown.mp4', './media/exercises/back_squat.mp4', './media/exercises/dead_bug.mp4',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'
@@ -21,6 +21,11 @@ self.addEventListener('activate', e => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
+    const wins = await self.clients.matchAll({ type: 'window' });
+    for (const w of wins) {
+      try { if (typeof w.navigate === 'function') { await w.navigate(w.url); continue; } } catch (err) {}
+      try { w.postMessage('gv-reload'); } catch (err) {}
+    }
   })());
 });
 
@@ -32,7 +37,7 @@ self.addEventListener('fetch', e => {
       const c = await caches.open(CACHE);
       const hit = await c.match('./index.html') || await c.match('./');
       try {
-        const net = await fetch(req);
+        const net = await fetch(req, { cache: 'no-store' });
         if (net && net.ok) c.put('./index.html', net.clone());
         return net;
       } catch (err) {
