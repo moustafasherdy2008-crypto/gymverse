@@ -1,5 +1,5 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-v4';
+const CACHE = 'gymverse-v5';
 const ASSETS = [
   './', './index.html', './css/app.css',
   './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
