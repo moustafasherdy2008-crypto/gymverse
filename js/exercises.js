@@ -605,7 +605,7 @@ export const EX = [
   dur: 1600, eq: 'none', scene: { floor: true },
   frames: [
     P({ hips: [-0.10, 0.12], torso: 90, handN: [0.10, 0.76], handF: [0.10, 0.76], elbowN: 1, elbowF: 1, ankleN: [0.30, 0.44], ankleF: [0.24, 0.44] }),
-    P({ hips: [-0.10, 0.12], torso: 90, handN: [-0.44, 0.24], handF: [0.10, 0.76], elbowN: 1, elbowF: 1, ankleN: [0.56, 0.16], ankleF: [0.24, 0.44] })
+    P({ hips: [-0.10, 0.12], torso: 90, handN: [0.66, 0.14], handF: [0.10, 0.76], elbowN: 1, elbowF: 1, ankleN: [-0.62, 0.13], ankleF: [0.24, 0.44] })
   ]
 },
 {
