@@ -219,3 +219,8 @@ a{color:var(--lime)}
 .rig .hair{fill:#8f9aa5;stroke:none;opacity:.85}
 .rig .plate{fill:#1d2429;stroke:#cbf800;stroke-width:.012;opacity:.92}
 .rig .padline{stroke:#4a545e;stroke-width:.075;stroke-linecap:round}
+
+.motion-pilot{overflow:hidden;border-radius:16px;background:#111820;margin-block:12px}
+.motion-pilot video{display:block;width:100%;height:min(54vh,490px);object-fit:contain;background:#edf3f8}
+.motion-pilot p{padding:6px 12px;margin:0}
+.motion-diagram summary{cursor:pointer;padding:10px 0}

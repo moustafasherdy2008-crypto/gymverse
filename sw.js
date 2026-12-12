@@ -1,9 +1,9 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-v5';
+const CACHE = 'gymverse-private-motion-v3';
 const ASSETS = [
   './', './index.html', './css/app.css',
   './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
-  './manifest.webmanifest', './assets/logo.png',
+  './manifest.webmanifest', './assets/logo.png', './media/exercises/lat_pulldown.mp4', './media/exercises/back_squat.mp4', './media/exercises/dead_bug.mp4',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
@@ -44,7 +44,13 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+    if (hit) {
+      const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range') || '');
+      if (!r || !new URL(req.url).pathname.endsWith('.mp4')) return hit;
+      const source = await hit.arrayBuffer(), lo = Number(r[1]), hi = Math.min(r[2] ? Number(r[2]) : source.byteLength - 1, source.byteLength - 1);
+      if (lo > hi) return new Response(null, {status:416, headers:{'Content-Range':`bytes */${source.byteLength}`}});
+      return new Response(source.slice(lo,hi+1), {status:206, headers:{'Content-Type':'video/mp4','Content-Length':String(hi-lo+1),'Content-Range':`bytes ${lo}-${hi}/${source.byteLength}`,'Accept-Ranges':'bytes'}});
+    }
     try {
       const net = await fetch(req);
       if (net && net.ok && new URL(req.url).origin === location.origin) c.put(req, net.clone());

@@ -16,6 +16,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 let anim = null, cur = 'onb', draft = {}, navStack = [];
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1900); }
 function show(id) {
+  document.querySelector('.screen.on .motion-pilot video')?.pause();
   if (anim) { anim.stop(); anim = null; }
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
   cur = id;
@@ -262,15 +263,38 @@ function paintThumbs() {
 }
 
 /* ================= exercise detail ================= */
+const PILOT_CLIPS = new Set(['air_squat', 'back_squat', 'barbell_curl', 'barbell_row', 'bench_dips', 'bench_press', 'bulgarian', 'cable_kickback', 'calf_raise', 'chest_press_machine', 'concentration_curl', 'crunch', 'db_bench', 'db_fly', 'db_shoulder_press', 'dead_bug', 'deadlift', 'diamond_pushup', 'face_pull', 'front_raise', 'glute_bridge', 'good_morning', 'hammer_curl', 'hanging_leg_raise', 'hip_thrust', 'incline_press', 'inverted_row', 'jumping_jack', 'lat_pulldown', 'lateral_raise', 'leg_curl', 'leg_extension', 'leg_press', 'lunges', 'mountain_climbers', 'ohp', 'one_arm_row', 'overhead_ext', 'pike_pushup', 'plank', 'pull_up', 'push_up', 'pushdown', 'rdl', 'rear_delt_fly', 'russian_twist', 'seated_row', 'skull_crusher', 'sl_rdl', 'superman', 'upright_row']);
+function motionHtml(slot, e) {
+  const rig = `<div class="rig-wrap"><div id="${slot}-rig"></div></div>`;
+  if (!PILOT_CLIPS.has(e.id)) return rig;
+  return `<div id="${slot}-motion" class="motion-pilot"><video muted playsinline loop controls preload="metadata" aria-label="${esc(e.ar)}"></video><p class="tiny muted">عرض ثلاثي الأبعاد · نسخة اختبار داخلية</p></div>
+    <details class="motion-diagram"><summary>رسم العضلات</summary>${rig}</details>`;
+}
+function activateMotion(slot, e) {
+  const host = $(`#${slot}-rig`), player = $(`#${slot}-motion video`);
+  if (!player) { anim = mountRig(host, e, {animate:true}); return; }
+  const reveal = host.closest('details');
+  const renderStill = () => { if (!host.firstChild) mountRig(host, e); };
+  reveal.addEventListener('toggle', () => { if(reveal.open) renderStill(); });
+  player.addEventListener('error', () => {
+    const note = player.parentElement.querySelector('p');
+    note.textContent = 'تعذر تشغيل العرض ثلاثي الأبعاد على الجهاز.';
+    renderStill(); reveal.open = true;
+  });
+  player.src = `./media/exercises/${e.id}.mp4`;
+  player.muted = true;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) player.play().catch(() => {});
+}
 function openDetail(id) {
   const e = getEx(id); if (!e) return;
   const band = PL.bandFor(S.profile ? S.profile.age : 25);
   const pr = PL.prescribe(e, S.profile ? S.profile.goal : 'fit', band);
+  if (cur !== 'det') navStack.push(cur);
   show('det');
   $('#det-body').innerHTML = `
     <button class="btn sm ghost" data-back style="margin:8px 0 12px">‹ رجوع</button>
     <div class="det-head"><h1>${esc(e.ar)}</h1><div class="en">${esc(e.en)}</div></div>
-    <div class="rig-wrap"><div id="det-rig"></div></div>
+    ${motionHtml('det', e)}
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:12px 0">
       ${e.muscles.map(m => `<span class="pill">${esc(m)}</span>`).join('')}
       <span class="pill gym">${e.equip === 'home' ? 'بدون معدات' : e.equip === 'both' ? 'أي مكان' : 'جيم'}</span>
@@ -287,8 +311,8 @@ function openDetail(id) {
     <div class="warn">${esc(e.mistake)}</div>
     <div class="section-title">خطوات في الجيم</div>
     <div class="card"><ol class="steps">${e.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol></div>
-    <p class="tiny muted" style="margin-top:14px">الأنيميشن رسم توضيحي مبني على الحركة نفسها، مش فيديو لفرد حقيقي.</p>`;
-  anim = mountRig($('#det-rig'), e, { animate: true });
+    ${PILOT_CLIPS.has(e.id) ? '' : '<p class="tiny muted" style="margin-top:14px">الأنيميشن رسم توضيحي مبني على الحركة نفسها، مش فيديو لفرد حقيقي.</p>'}`;
+  activateMotion('det', e);
 }
 
 /* ================= workout ================= */
@@ -299,6 +323,8 @@ function startSession(dayIdx) {
 }
 function activeDay() { return S.plan.days.find(d => d.key === S.active.dayKey); }
 function renderWk() {
+  if (anim) { anim.stop(); anim = null; }
+  document.querySelector('#wk-motion video')?.pause();
   if (!S.active) { go('home'); return; }
   const day = activeDay(), items = day.items, i = S.active.idx, it = items[i], e = getEx(it.exId);
   const totalSets = items.reduce((a, x) => a + x.sets, 0);
@@ -314,7 +340,7 @@ function renderWk() {
       <div><div class="h-title" style="font-size:20px">${esc(e.ar)}</div><div class="tiny muted" style="direction:ltr;text-align:right">${esc(e.en)}</div></div>
       <div class="tiny muted">${N(i + 1)} من ${N(items.length)}</div>
     </div>
-    <div class="rig-wrap"><div id="wk-rig"></div></div>
+    ${motionHtml('wk', e)}
     <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap">
       <span class="pill gym">${N(it.sets)} مجموعات</span><span class="pill">${num(it.reps)}</span><span class="pill">راحة ${N(it.rest)}ث</span>
     </div>
@@ -330,7 +356,7 @@ function renderWk() {
         : `<button class="btn primary" data-act="finish">خلّصت التمرين</button>`}
     </div>
     <div style="height:200px"></div>`;
-  anim = mountRig($('#wk-rig'), e, { animate: true });
+  activateMotion('wk', e);
   paintTimer();
 }
 function wkGo(delta) {
