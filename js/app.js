@@ -258,7 +258,17 @@ function paintThumbs() {
   document.querySelectorAll('[data-thumb]').forEach(host => {
     if (host.dataset.done) return;
     host.dataset.done = '1';
-    const e = getEx(host.dataset.thumb); if (e) mountRig(host, e, {});
+    const e = getEx(host.dataset.thumb); if (!e) return;
+    if (!PILOT_CLIPS.has(e.id)) { mountRig(host, e, {}); return; }
+    const img = document.createElement('img');
+    img.className = 'thumb-still';
+    img.alt = e.ar;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => { host.innerHTML = ''; mountRig(host, e, {}); });
+    img.src = `./media/exercises/${e.id}.webp`;
+    host.innerHTML = '';
+    host.appendChild(img);
   });
 }
 
@@ -267,23 +277,22 @@ const PILOT_CLIPS = new Set(['air_squat', 'back_squat', 'barbell_curl', 'barbell
 function motionHtml(slot, e) {
   const rig = `<div class="rig-wrap"><div id="${slot}-rig"></div></div>`;
   if (!PILOT_CLIPS.has(e.id)) return rig;
-  return `<div id="${slot}-motion" class="motion-pilot"><video muted playsinline loop controls preload="metadata" aria-label="${esc(e.ar)}"></video></div>
+  return `<div id="${slot}-motion" class="motion-pilot"><img class="motion-still" alt="${esc(e.ar)}" loading="lazy" decoding="async"></div>
     <details class="motion-diagram"><summary>رسم العضلات</summary>${rig}</details>`;
 }
 function activateMotion(slot, e) {
-  const host = $(`#${slot}-rig`), player = $(`#${slot}-motion video`);
-  if (!player) { anim = mountRig(host, e, {animate:true}); return; }
+  const host = $(`#${slot}-rig`), still = $(`#${slot}-motion img`);
+  if (!still) { anim = mountRig(host, e, {animate:true}); return; }
   const reveal = host.closest('details');
   const renderStill = () => { if (!host.firstChild) mountRig(host, e); };
-  reveal.addEventListener('toggle', () => { if(reveal.open) renderStill(); });
-  player.addEventListener('error', () => {
-    const note = player.parentElement.querySelector('p');
-    note.textContent = 'تعذر تشغيل العرض ثلاثي الأبعاد على الجهاز.';
-    renderStill(); reveal.open = true;
+  reveal.addEventListener('toggle', () => { if (reveal.open) renderStill(); });
+  still.addEventListener('error', () => {
+    const box = still.parentElement;
+    if (box) box.style.display = 'none';
+    renderStill();
+    reveal.open = true;
   });
-  player.src = `./media/exercises/${e.id}.mp4`;
-  player.muted = true;
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) player.play().catch(() => {});
+  still.src = `./media/exercises/${e.id}.webp`;
 }
 function openDetail(id) {
   const e = getEx(id); if (!e) return;

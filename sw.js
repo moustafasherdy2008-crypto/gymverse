@@ -1,12 +1,74 @@
 /* GYMVERSE service worker — offline after first load */
-const CACHE = 'gymverse-motion-v7';
+const CACHE = 'gymverse-stills-v1';
 let IS_UPDATE = false;
 const ASSETS = [
-  './', './index.html', './css/app.v7.css', './css/app.css',
-  './js/app.v7.js', './js/app.js', './js/rig.js', './js/exercises.js', './js/plan.js',
-  './manifest.webmanifest', './assets/logo.png', './media/exercises/lat_pulldown.mp4', './media/exercises/back_squat.mp4', './media/exercises/dead_bug.mp4',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png'
+  './',
+  './index.html',
+  './css/app.css',
+  './css/app.v8.css',
+  './js/app.js',
+  './js/app.v8.js',
+  './js/rig.js',
+  './js/exercises.js',
+  './js/plan.js',
+  './manifest.webmanifest',
+  './assets/logo.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png',
+  './media/exercises/bench_press.webp',
+  './media/exercises/incline_press.webp',
+  './media/exercises/db_bench.webp',
+  './media/exercises/push_up.webp',
+  './media/exercises/bench_dips.webp',
+  './media/exercises/db_fly.webp',
+  './media/exercises/chest_press_machine.webp',
+  './media/exercises/lat_pulldown.webp',
+  './media/exercises/pull_up.webp',
+  './media/exercises/barbell_row.webp',
+  './media/exercises/one_arm_row.webp',
+  './media/exercises/seated_row.webp',
+  './media/exercises/deadlift.webp',
+  './media/exercises/rdl.webp',
+  './media/exercises/face_pull.webp',
+  './media/exercises/ohp.webp',
+  './media/exercises/db_shoulder_press.webp',
+  './media/exercises/lateral_raise.webp',
+  './media/exercises/rear_delt_fly.webp',
+  './media/exercises/front_raise.webp',
+  './media/exercises/upright_row.webp',
+  './media/exercises/barbell_curl.webp',
+  './media/exercises/hammer_curl.webp',
+  './media/exercises/concentration_curl.webp',
+  './media/exercises/pushdown.webp',
+  './media/exercises/overhead_ext.webp',
+  './media/exercises/skull_crusher.webp',
+  './media/exercises/diamond_pushup.webp',
+  './media/exercises/back_squat.webp',
+  './media/exercises/leg_press.webp',
+  './media/exercises/leg_extension.webp',
+  './media/exercises/leg_curl.webp',
+  './media/exercises/lunges.webp',
+  './media/exercises/calf_raise.webp',
+  './media/exercises/air_squat.webp',
+  './media/exercises/good_morning.webp',
+  './media/exercises/hip_thrust.webp',
+  './media/exercises/glute_bridge.webp',
+  './media/exercises/cable_kickback.webp',
+  './media/exercises/bulgarian.webp',
+  './media/exercises/plank.webp',
+  './media/exercises/crunch.webp',
+  './media/exercises/hanging_leg_raise.webp',
+  './media/exercises/russian_twist.webp',
+  './media/exercises/dead_bug.webp',
+  './media/exercises/mountain_climbers.webp',
+  './media/exercises/inverted_row.webp',
+  './media/exercises/pike_pushup.webp',
+  './media/exercises/superman.webp',
+  './media/exercises/jumping_jack.webp',
+  './media/exercises/sl_rdl.webp'
 ];
 
 self.addEventListener('install', e => {
@@ -52,13 +114,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req, { ignoreSearch: true });
-    if (hit) {
-      const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('Range') || '');
-      if (!r || !new URL(req.url).pathname.endsWith('.mp4')) return hit;
-      const source = await hit.arrayBuffer(), lo = Number(r[1]), hi = Math.min(r[2] ? Number(r[2]) : source.byteLength - 1, source.byteLength - 1);
-      if (lo > hi) return new Response(null, {status:416, headers:{'Content-Range':`bytes */${source.byteLength}`}});
-      return new Response(source.slice(lo,hi+1), {status:206, headers:{'Content-Type':'video/mp4','Content-Length':String(hi-lo+1),'Content-Range':`bytes ${lo}-${hi}/${source.byteLength}`,'Accept-Ranges':'bytes'}});
-    }
+    if (hit) return hit;
     try {
       const net = await fetch(req);
       if (net && net.ok && new URL(req.url).origin === location.origin) c.put(req, net.clone());
